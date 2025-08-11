@@ -1,8 +1,9 @@
-from flask_restplus import Resource
-from ..model.student import api
+from flask_restx import Namespace, Resource, fields  # במקום flask_restplus
 
-@api.route('/')
+api = Namespace("students", description="Students endpoints")
+
+@api.route("/")
 class StudentController(Resource):
-    @api.doc('Hello world')
+    @api.doc("hello_world")
     def get(self):
-        return "Hello world"
+        return {"message": "Hello world"}, 200
